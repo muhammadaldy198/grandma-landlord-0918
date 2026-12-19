@@ -1,25 +1,22 @@
 from pathlib import Path
 
-# Grandma one-liner, irreversible-commitment mechanism. Grandma
-# has already promised the landlord a marriage, so the rent is
-# family now and the victim cannot undo it without a wedding or
-# an eviction. Actor Grandma, victim grandchild, consequence
-# lands in the last clause before the sign-off, unlike the
-# church-ladies prayer line or the must-be-nice comment, which
-# only embarrass; this one changes his legal and housing status.
+# Grandma one-liner, receipt-chain mechanism. Grandma has
+# already sold the spare room slot and kept the receipt, so
+# the victim's weekend is now someone else's. Actor Grandma,
+# victim grandchild, consequence receipt #8841 paid.
 LINE = (
-    "Your landlord called. I told him you're marrying his "
-    "daughter, so rent is family now. Love, Grandma"
+    "I sold your spare room to the bingo ladies, receipt #8841. "
+    "They move in Friday. Love, Grandma"
 )
 
 
 def main() -> None:
-    if not 1 <= len(LINE) <= 140:
-        raise ValueError("line must fit the cap")
+    if not 1 <= len(LINE) <= 120:
+        raise ValueError("line must be 1 to 120 characters")
     if LINE != LINE.strip() or "\n" in LINE:
         raise ValueError("one trimmed line")
-    if not LINE.endswith("Love, Grandma"):
-        raise ValueError("sign-off is the format")
+    if "receipt" not in LINE:
+        raise ValueError("the receipt is the joke")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
